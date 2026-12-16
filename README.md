@@ -19,7 +19,9 @@ The playable project includes the trek environment, player controller, temple in
 
 ## Screenshots
 
-No screenshots are currently committed. The local `exports/` capture folder is ignored by Git; publication-ready screenshots can be added here after they are selected for release.
+<img width="1592" height="890" alt="Screenshot 2026-12-16 193143" src="https://github.com/user-attachments/assets/a0447bb3-05f1-4c10-b81e-d3ba614bbadc" />
+<img width="1600" height="892" alt="Screenshot 2026-12-16 193322" src="https://github.com/user-attachments/assets/ec109f81-a8e1-483c-8646-7ba68dfc3056" />
+
 
 ## Requirements
 
