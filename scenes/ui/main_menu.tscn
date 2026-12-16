@@ -1,0 +1,232 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://resources/ui/trek_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSansDevanagari-Bold.ttf" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu_temple_bg.png" id="4_bg"]
+
+[sub_resource type="Gradient" id="Gradient_scrim"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0, 0, 0, 0.55, 0, 0, 0, 0.22, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_scrim"]
+gradient = SubResource("Gradient_scrim")
+width = 512
+height = 512
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.03, 0.05, 0.07, 0.62)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.62, 0.28, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.13, 0.16, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.72, 0.35, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.24, 0.15, 0.07, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.78, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_focus"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.1, 0.12, 0.55)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8, 0.42, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.03, 0.04, 0.05, 0.35)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6, 0.55, 0.45, 0.3)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_menu")
+
+[node name="Root" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Root"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Scrim" type="TextureRect" parent="Root"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_scrim")
+expand_mode = 1
+
+[node name="TitleBlock" type="VBoxContainer" parent="Root"]
+offset_left = 72.0
+offset_top = 60.0
+offset_right = 950.0
+offset_bottom = 235.0
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Root/TitleBlock"]
+theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.05, 0.85)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "KEDARNATH DHAM"
+
+[node name="GoldRule" type="ColorRect" parent="Root/TitleBlock"]
+custom_minimum_size = Vector2(320, 3)
+size_flags_horizontal = 4
+mouse_filter = 2
+color = Color(0.9, 0.65, 0.3, 0.9)
+
+[node name="Subtitle" type="Label" parent="Root/TitleBlock"]
+theme_override_colors/font_color = Color(0.95, 0.78, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.05, 0.7)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
+theme_override_fonts/font = ExtResource("3_font")
+text = "जय श्री केदार"
+
+[node name="MenuPanel" type="VBoxContainer" parent="Root"]
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 72.0
+offset_top = -95.0
+offset_right = 412.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="NewGameButton" type="Button" parent="Root/MenuPanel"]
+custom_minimum_size = Vector2(0, 54)
+theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
+theme_override_colors/font_disabled_color = Color(0.75, 0.72, 0.65, 0.55)
+theme_override_colors/font_focus_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "New Game"
+alignment = 0
+
+[node name="ContinueButton" type="Button" parent="Root/MenuPanel"]
+custom_minimum_size = Vector2(0, 54)
+theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
+theme_override_colors/font_disabled_color = Color(0.75, 0.72, 0.65, 0.55)
+theme_override_colors/font_focus_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "Continue"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="Root/MenuPanel"]
+custom_minimum_size = Vector2(0, 54)
+theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
+theme_override_colors/font_disabled_color = Color(0.75, 0.72, 0.65, 0.55)
+theme_override_colors/font_focus_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "Quit"
+alignment = 0
+
+[node name="Footer" type="Label" parent="Root"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -46.0
+offset_right = -24.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.78, 0.55)
+theme_override_font_sizes/font_size = 14
+text = "Prototype v0.1 - Milestone 2"
+horizontal_alignment = 2

@@ -1,0 +1,226 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Shader" path="res://shaders/test_ground.gdshader" id="1_ground_shader"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/pine_tree.tscn" id="2_tree"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/rock.tscn" id="3_rock"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/signpost.tscn" id="4_sign"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ground"]
+shader = ExtResource("1_ground_shader")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(180, 180)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(180, 1, 180)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.16, 0.27, 0.5, 1)
+sky_horizon_color = Color(0.85, 0.7, 0.52, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.1, 0.09, 0.08, 1)
+ground_horizon_color = Color(0.7, 0.58, 0.45, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.3
+fog_enabled = true
+fog_light_color = Color(0.62, 0.64, 0.7, 1)
+fog_density = 0.0025
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.015
+volumetric_fog_length = 90.0
+ssao_enabled = true
+ssao_radius = 0.9
+ssao_intensity = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+albedo_color = Color(0.4, 0.39, 0.36, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_slope"]
+size = Vector3(8, 0.4, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slope"]
+size = Vector3(8, 0.4, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step"]
+size = Vector3(3, 0.15, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step"]
+size = Vector3(3, 0.15, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(6, 5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(6, 5, 1)
+
+[node name="TestEnvironment" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-38, -32, 0)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 1.35
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_ground")
+material_override = SubResource("ShaderMaterial_ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+position = Vector3(0, -0.5, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="Slope" type="StaticBody3D" parent="."]
+position = Vector3(12, 1.4, 0)
+rotation_degrees = Vector3(-16, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Slope"]
+mesh = SubResource("BoxMesh_slope")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Slope"]
+shape = SubResource("BoxShape3D_slope")
+
+[node name="Stairs" type="StaticBody3D" parent="."]
+position = Vector3(-8, 0, 2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Step1Mesh" type="MeshInstance3D" parent="Stairs"]
+position = Vector3(0, 0.075, 0)
+mesh = SubResource("BoxMesh_step")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="Step1Col" type="CollisionShape3D" parent="Stairs"]
+position = Vector3(0, 0.075, 0)
+shape = SubResource("BoxShape3D_step")
+
+[node name="Step2Mesh" type="MeshInstance3D" parent="Stairs"]
+position = Vector3(0, 0.225, -0.55)
+mesh = SubResource("BoxMesh_step")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="Step2Col" type="CollisionShape3D" parent="Stairs"]
+position = Vector3(0, 0.225, -0.55)
+shape = SubResource("BoxShape3D_step")
+
+[node name="Step3Mesh" type="MeshInstance3D" parent="Stairs"]
+position = Vector3(0, 0.375, -1.1)
+mesh = SubResource("BoxMesh_step")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="Step3Col" type="CollisionShape3D" parent="Stairs"]
+position = Vector3(0, 0.375, -1.1)
+shape = SubResource("BoxShape3D_step")
+
+[node name="Step4Mesh" type="MeshInstance3D" parent="Stairs"]
+position = Vector3(0, 0.525, -1.65)
+mesh = SubResource("BoxMesh_step")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="Step4Col" type="CollisionShape3D" parent="Stairs"]
+position = Vector3(0, 0.525, -1.65)
+shape = SubResource("BoxShape3D_step")
+
+[node name="Step5Mesh" type="MeshInstance3D" parent="Stairs"]
+position = Vector3(0, 0.675, -2.2)
+mesh = SubResource("BoxMesh_step")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="Step5Col" type="CollisionShape3D" parent="Stairs"]
+position = Vector3(0, 0.675, -2.2)
+shape = SubResource("BoxShape3D_step")
+
+[node name="ClimbWall" type="StaticBody3D" parent="." groups=["climbable"]]
+position = Vector3(-14, 2.5, -10)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="ClimbWall"]
+mesh = SubResource("BoxMesh_wall")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClimbWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="PineTree1" parent="." instance=ExtResource("2_tree")]
+position = Vector3(-6, 0, -14)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="PineTree2" parent="." instance=ExtResource("2_tree")]
+position = Vector3(8, 0, -16)
+rotation_degrees = Vector3(0, 110, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="PineTree3" parent="." instance=ExtResource("2_tree")]
+position = Vector3(16, 0, -8)
+rotation_degrees = Vector3(0, 200, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="PineTree4" parent="." instance=ExtResource("2_tree")]
+position = Vector3(-16, 0, -2)
+rotation_degrees = Vector3(0, 65, 0)
+
+[node name="PineTree5" parent="." instance=ExtResource("2_tree")]
+position = Vector3(12, 0, 8)
+rotation_degrees = Vector3(0, 250, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="PineTree6" parent="." instance=ExtResource("2_tree")]
+position = Vector3(-10, 0, 10)
+rotation_degrees = Vector3(0, 150, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="PineTree7" parent="." instance=ExtResource("2_tree")]
+position = Vector3(24, 0, -22)
+rotation_degrees = Vector3(0, 15, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="PineTree8" parent="." instance=ExtResource("2_tree")]
+position = Vector3(-24, 0, -18)
+rotation_degrees = Vector3(0, 310, 0)
+
+[node name="Rock1" parent="." instance=ExtResource("3_rock")]
+position = Vector3(4, 0.4, -2)
+rotation_degrees = Vector3(12, 40, 5)
+scale = Vector3(1.6, 0.8, 1.2)
+
+[node name="Rock2" parent="." instance=ExtResource("3_rock")]
+position = Vector3(-4, 0.3, 6)
+rotation_degrees = Vector3(0, 120, 15)
+scale = Vector3(1.1, 0.6, 0.9)
+
+[node name="Rock3" parent="." instance=ExtResource("3_rock")]
+position = Vector3(14, 0.6, -12)
+rotation_degrees = Vector3(20, 220, 0)
+scale = Vector3(2.2, 1.1, 1.6)
+
+[node name="Rock4" parent="." instance=ExtResource("3_rock")]
+position = Vector3(-18, 0.5, 4)
+rotation_degrees = Vector3(8, 80, 10)
+scale = Vector3(1.4, 0.9, 1.3)
+
+[node name="Signpost" parent="." instance=ExtResource("4_sign")]
+position = Vector3(3, 0, 5)
+rotation_degrees = Vector3(0, -20, 0)

@@ -1,0 +1,38 @@
+# Godot 4 generated files
+.godot/
+.import/
+
+# Local screenshots, exports, and build outputs
+exports/
+build/
+# Keep tests/ source suites versioned; export presets keep them out of game builds.
+*.exe
+*.pck
+*.apk
+*.aab
+*.tmp
+*.log
+
+# Local editor and Android SDK configuration
+.vscode/
+.idea/
+.gradle/
+local.properties
+
+# Secrets and signing material (never commit)
+.env
+.env.*
+!.env.example
+**/export_credentials.cfg
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+key.properties
+keystore.properties
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,108 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/terrain_streamer.gd" id="1_streamer"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/signpost.tscn" id="2_sign"]
+[ext_resource type="Script" path="res://scripts/graphics/graphics_preset_applier.gd" id="3_gfx"]
+[ext_resource type="Script" path="res://scripts/environment/vegetation_scatter.gd" id="4_veg"]
+[ext_resource type="Script" path="res://scripts/environment/distant_world.gd" id="5_surround"]
+[ext_resource type="Script" path="res://scripts/environment/river_water.gd" id="6_water"]
+[ext_resource type="Script" path="res://scripts/environment/trek_details.gd" id="7_details"]
+[ext_resource type="Script" path="res://scripts/environment/trek_infrastructure.gd" id="8_infra"]
+[ext_resource type="Script" path="res://scripts/npcs/pilgrim_manager.gd" id="9_pilgrims"]
+[ext_resource type="Script" path="res://scripts/environment/cloud_layer.gd" id="10_clouds"]
+[ext_resource type="Script" path="res://scripts/environment/trail_road.gd" id="11_road"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.24, 0.45, 0.75, 1)
+sky_horizon_color = Color(0.82, 0.8, 0.74, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.16, 0.18, 0.14, 1)
+ground_horizon_color = Color(0.62, 0.62, 0.5, 1)
+sun_angle_max = 10.0
+sun_curve = 0.1
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_energy = 1.0
+tonemap_mode = 3
+tonemap_exposure = 1.05
+tonemap_white = 6.0
+glow_enabled = true
+glow_intensity = 0.2
+glow_bloom = 0.04
+glow_hdr_threshold = 1.15
+fog_enabled = true
+fog_light_color = Color(0.72, 0.78, 0.86, 1)
+fog_density = 0.0009
+fog_aerial_perspective = 0.4
+fog_sky_affect = 0.35
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.004
+volumetric_fog_albedo = Color(0.85, 0.9, 1, 1)
+volumetric_fog_length = 160.0
+volumetric_fog_ambient_inject = 0.35
+ssao_enabled = true
+ssao_radius = 1.1
+ssao_intensity = 1.6
+ssao_power = 1.5
+ssil_enabled = false
+ssr_enabled = false
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.14
+
+[node name="TerrainPrototype" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+script = ExtResource("3_gfx")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-46, -42, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 2.0
+light_angular_distance = 1.0
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.4
+directional_shadow_mode = 2
+directional_shadow_max_distance = 160.0
+directional_shadow_split_1 = 0.08
+directional_shadow_split_2 = 0.22
+directional_shadow_split_3 = 0.5
+directional_shadow_blend_splits = true
+
+[node name="Terrain" type="Node3D" parent="."]
+script = ExtResource("1_streamer")
+
+[node name="TrailRoad" type="Node3D" parent="."]
+script = ExtResource("11_road")
+
+[node name="Vegetation" type="Node3D" parent="."]
+script = ExtResource("4_veg")
+
+[node name="Surroundings" type="Node3D" parent="."]
+script = ExtResource("5_surround")
+
+[node name="RiverWater" type="Node3D" parent="."]
+script = ExtResource("6_water")
+
+[node name="TrekDetails" type="Node3D" parent="."]
+script = ExtResource("7_details")
+
+[node name="Infrastructure" type="Node3D" parent="."]
+script = ExtResource("8_infra")
+
+[node name="Pilgrims" type="Node3D" parent="."]
+script = ExtResource("9_pilgrims")
+
+[node name="Clouds" type="MeshInstance3D" parent="."]
+script = ExtResource("10_clouds")
+
+[node name="Signpost" parent="." instance=ExtResource("2_sign")]
+position = Vector3(-3, 3.5, 235)

@@ -1,0 +1,168 @@
+{
+	"openings": [
+		{
+			"male": "Har Har Mahadev! Kahan ja rahe ho bhai?",
+			"female": "Har Har Mahadev! Kahan ja rahi ho behen?",
+			"elder": "Har Har Mahadev, beta. Baba Kedar ke darshan ko ja rahe ho?"
+		},
+		{
+			"male": "Jai Baba Kedar! Aap bhi mandir ja rahe hain?",
+			"female": "Jai Baba Kedar! Aap bhi darshan ke liye ja rahi hain?",
+			"elder": "Jai Baba Kedar, beta. Rasta lamba hai, dhyan se chalna."
+		},
+		{
+			"male": "Om Namah Shivaya! Raste mein aapka saath achha laga.",
+			"female": "Om Namah Shivaya! Aapse mil kar man khush hua.",
+			"elder": "Om Namah Shivaya. Baba sabka bhala karein."
+		},
+		{
+			"male": "Namaste! Bahut door se aaye hain aap?",
+			"female": "Namaste! Aap kahan se aaye hain?",
+			"elder": "Namaste beta. Thak gaye ho? Yahan thodi der baith lo."
+		},
+		{
+			"male": "Har Har Mahadev! Paani piya aapne? Aage dukaan hai.",
+			"female": "Har Har Mahadev! Thodi chai pee lo, thand hai.",
+			"elder": "Har Har Mahadev. Khali pet mat chalo, beta."
+		},
+		{
+			"male": "Baba Kedar ki jai! Kitna rasta baaki hai, kuch pata hai?",
+			"female": "Baba Kedar ki jai! Mandir abhi door hai kya?",
+			"elder": "Baba Kedar ki jai. Mandir bhaagega nahi, aaram se chalna."
+		}
+	],
+	"topics": [
+		{
+			"id": "origin",
+			"player": "Aap kahan se aaye ho?",
+			"responses": {
+				"male": "Hum Delhi se Baba Kedar ke darshan karne aaye hain.",
+				"female": "Main Rishikesh se aayi hoon, apne parivar ke saath.",
+				"elder": "Beta, hum Haridwar se chale the. Baba ne bulaya, isliye aa gaye."
+			}
+		},
+		{
+			"id": "trek",
+			"player": "Trek kaisa hai?",
+			"responses": {
+				"male": "Thoda mushkil hai, lekin Baba Kedar ki kripa se sab achha hoga.",
+				"female": "Rasta thoda chadhai wala hai, dheere dheere chal rahi hoon.",
+				"elder": "Bachpan mein itna asaan nahi tha. Aaj bhi Baba ka bulawa hai."
+			}
+		},
+		{
+			"id": "temple_distance",
+			"player": "Mandir kitni door hai?",
+			"responses": {
+				"male": "Bas aage badhte rahiye, Baba ke darshan zaroor honge.",
+				"female": "Mandir abhi kuch door hai. Ek do ghante aur chalna hoga.",
+				"elder": "Beta, jitna door dikhta hai utna nahi hai. Man mein Baba hai to rasta chhota lagta hai."
+			}
+		},
+		{
+			"id": "tired",
+			"player": "Aap thak gaye ho?",
+			"responses": {
+				"male": "Haan, thoda aaram karenge phir aage badhenge.",
+				"female": "Pair thak gaye hain, par dil mein khushi hai.",
+				"elder": "Thakawat to hai, lekin Baba ka naam lete hi taakat aa jaati hai."
+			}
+		},
+		{
+			"id": "blessing",
+			"player": "Baba Kedar ka ashirwad chahiye.",
+			"responses": {
+				"male": "Baba Kedar sabka bhala karein.",
+				"female": "Shiv ji ki kripa sab par bani rahe.",
+				"elder": "Baba ke darshan ke baad man halka ho jaata hai, beta."
+			}
+		},
+		{
+			"id": "family",
+			"player": "Aap akela aaye ho?",
+			"responses": {
+				"male": "Akela aaya hoon, dost aage hain.",
+				"female": "Parivar saath hai - maa, papa aur bachche.",
+				"elder": "Bahut bada parivar hai mandir ke paas. Sab yahin milte hain."
+			}
+		},
+		{
+			"id": "food",
+			"player": "Kuch khaya? Chai milegi?",
+			"responses": {
+				"male": "Chai pi hai. Aage maggi mil jayegi.",
+				"female": "Garam chai pi li, ab thodi roti kha leni chahiye.",
+				"elder": "Beta, khali pet mat chalo. Saath mein paani rakho."
+			}
+		},
+		{
+			"id": "weather",
+			"player": "Mausam kaisa hai aage?",
+			"responses": {
+				"male": "Dhup hai abhi. Shaam ko thand badh jayegi.",
+				"female": "Baadal aa rahe hain, chhata le lo.",
+				"elder": "Pahad ka mausam badalta rehta hai. Kapde parat mein pehno."
+			}
+		},
+		{
+			"id": "story",
+			"player": "Kedarnath ke baare mein batao.",
+			"responses": {
+				"male": "Kahate hain Baba Kedar ne khud yahan vas kiya. Har pathhar mein unki shakti hai.",
+				"female": "Pandit ji batate hain ki mandir bahut purana hai. Darshan se man shant hota hai.",
+				"elder": "Jab Kedarnath baadh mein dooba, tab bhi mandir bacha. Baba ki mahima hai."
+			}
+		},
+		{
+			"id": "photo",
+			"player": "Photo khinch loon?",
+			"responses": {
+				"male": "Haan, photo le lo. Baba ka ashirwad rahe.",
+				"female": "Ek photo humara saath bhi le lo, yaad rahegi.",
+				"elder": "Mera chehra bhi le lo beta, gharwale dekhenge."
+			}
+		},
+		{
+			"id": "rest",
+			"player": "Aaram kar rahe ho?",
+			"responses": {
+				"male": "Yahan thodi der baith kar aaram kar raha hoon.",
+				"female": "Bachche thak gaye hain, isliye ruk gaye.",
+				"elder": "Aaram karo, shwaas lene do. Mandir bhaagega nahi."
+			}
+		},
+		{
+			"id": "fear",
+			"player": "Rasta mushkil lagta hai, dar nahi lagta?",
+			"responses": {
+				"male": "Dar kaisa? Baba Kedar saath hain.",
+				"female": "Pehli baar aayi hoon, thoda dar lagta hai, par yatra ka maza bhi hai.",
+				"elder": "Baba ke naam se dar chala jaata hai. Bas dhyan se chalna."
+			}
+		}
+	],
+	"chant": {
+		"player": "Chant together - Har Har Mahadev!",
+		"leader": ["HAR HAR MAHADEV!", "Jai Baba Kedar!"],
+		"response": ["JAI BABA KEDAR!", "HAR HAR MAHADEV!"],
+		"group": ["HAR HAR MAHADEV!", "JAI BABA KEDAR!"],
+		"npc_reply": "HAR HAR MAHADEV! Sab mil kar bolen!"
+	},
+	"farewells": [
+		{
+			"male": "Chalo, phir milenge. Har Har Mahadev!",
+			"female": "Namaste, apna dhyan rakhna.",
+			"elder": "Beta, jai Baba Kedar. Jaldi darshan ho jaye."
+		},
+		{
+			"male": "Aage chalte hain. Aapka rasta shubh ho.",
+			"female": "Thoda aaram karna, phir milenge.",
+			"elder": "Baba tumhara saath dein, beta."
+		},
+		{
+			"male": "Jai Baba Kedar! Darshan ke baad milenge.",
+			"female": "Jai Baba Kedar! Apna khayal rakhna.",
+			"elder": "Har Har Mahadev. Jai Baba Kedar."
+		}
+	]
+}
